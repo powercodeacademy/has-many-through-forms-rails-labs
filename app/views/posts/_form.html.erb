@@ -1,1 +1,35 @@
+<%# app/views/posts/new.html.erb %>
+<%= form_with model: @post, local: true do |f| %>
+  <div>
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
 
+  <div>
+    <%= f.label :content %>
+    <%= f.text_area :content %>
+  </div>
+
+  <fieldset>
+    <legend>Categories</legend>
+
+    <% Category.order(:name).each do |category| %>
+      <div>
+        <%= check_box_tag "post[category_ids][]",
+                           category.id,
+                           false,
+                           id: "post_categories_#{category.id}" %>
+        <%= label_tag "post_categories_#{category.id}", category.name %>
+      </div>
+    <% end %>
+
+    <%= f.fields_for :categories, Category.new do |cf| %>
+      <div>
+        <%= cf.label :name, "Add a new category" %>
+        <%= cf.text_field :name %>
+      </div>
+    <% end %>
+  </fieldset>
+
+  <%= f.submit %>
+<% end %>
