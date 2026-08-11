@@ -1,1 +1,30 @@
 
+<%= form_with model: @post, local: true do |f| %>
+
+  <p>
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </p>
+
+  <p>
+    <%= f.label :content %>
+    <%= f.text_area :content %>
+  </p>
+
+  <h3>Existing Categories</h3>
+
+  <%= f.collection_check_boxes :category_ids, Category.all, :id, :name do |category| %>
+    <%= category.check_box %>
+    <%= category.label %>
+  <% end %>
+
+  <h3>New Category</h3>
+
+  <%= f.fields_for :categories, @post.categories.build do |category_fields| %>
+    <%= category_fields.label :name %>
+    <%= category_fields.text_field :name %>
+  <% end %>
+
+  <%= f.submit %>
+
+<% end %>
