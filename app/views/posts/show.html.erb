@@ -1,1 +1,54 @@
+<h1><%= @post.title %></h1>
 
+<p>
+  Categories:
+  <%= @post.categories.map(&:name).join(", ") %>
+</p>
+
+<div>
+  <%= @post.content %>
+</div>
+
+<h2>Comments</h2>
+<% if @post.comments.any? %>
+  <ul>
+    <% @post.comments.each do |comment| %>
+      <li>
+        <%= comment.user&.username || "Anonymous" %> says: <%= comment.content %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<h2>Commenters</h2>
+<% if @post.commenters.any? %>
+  <ul>
+    <% @post.commenters.each do |user| %>
+      <li><%= link_to user.username, user_path(user) %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<h2>Add a Comment</h2>
+<%= form_with model: @comment, url: post_comments_path(@post), local: true do |f| %>
+  <%= f.hidden_field :post_id, value: @post.id %>
+
+  <div>
+    <%= f.label :user_id, "Choose an existing user" %>
+    <%= f.collection_select :user_id, User.order(:username), :id, :username, include_blank: true %>
+  </div>
+
+  <%= f.fields_for :user, User.new do |uf| %>
+    <div>
+      <%= uf.label :username, "Or create a new user" %>
+      <%= uf.text_field :username %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :content %>
+    <%= f.text_area :content %>
+  </div>
+
+  <%= f.submit "Create Comment" %>
+<% end %>
