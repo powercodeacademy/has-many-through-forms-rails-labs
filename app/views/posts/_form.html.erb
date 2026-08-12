@@ -1,1 +1,17 @@
+<%= form_for post do |f| %>
+  <%= f.label :title %>
+  <%= f.text_field :title %>
 
+  <%= f.label :content %>
+  <%= f.text_field :content %>
+
+  <h3>Categories</h3>
+  <%= f.collection_check_boxes :category_ids, Category.all, :id, :name %>
+
+  <%= f.fields_for :categories do |c| %>
+    <%= c.label :name, "New Category" %>
+    <%= c.text_field :name %>
+  <% end %>
+
+  <%= f.submit "Create Post" %>
+<% end %>
