@@ -1,0 +1,10 @@
+<h3> Category Posts: </h3>
+
+<ul>
+  <% @category.posts.each do |post| %>
+  <li>
+    Category: <%= @category.name %>
+    Category Posts: <%= link_to post.title, post_path(post) %>
+    <% end %>
+    </li>
+
